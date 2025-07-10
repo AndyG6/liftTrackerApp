@@ -9,3 +9,9 @@ The app is designed for anyone in the fitness community—whether you're just st
 **Why is this project of interest to you?**  
 As someone who trains regularly, I’ve found that tracking workouts is key to making real progress in the gym. Progressive overload, increasing the weight or reps over time, is one of the most important principles in building muscle, and having a clean, structured way to monitor that is something I’ve always wanted. This project is a chance to create a tool I would actually use, while combining my interests in fitness and software development in a meaningful way.
  
+# User Stories
+
+As a user, I want to be able to add an exercise entry to my workout log, including the exercise name, number of sets, number of reps, and weight lifted.
+As a user, I want to be able to view a list of all my logged workouts, organized by date or workout split, so I can track my training over time.
+As a user, I want to be able to create and save custom exercises to my exercise library, in addition to selecting from a set of common default exercises.
+As a user, I want to be able to see a chart or graph that shows my strength progress over time for a specific exercise (e.g., how much my bench press weight has increased).
