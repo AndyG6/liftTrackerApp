@@ -10,7 +10,7 @@ public class LiftApp {
     private ArrayList<String> workouts;
     private Scanner input;
 
-    // EFFECTS: runs the LiftApp application and makes a workout loglist with 
+    // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
     public LiftApp() {
         workouts = new ArrayList<>();
@@ -25,9 +25,11 @@ public class LiftApp {
         input = new Scanner(System.in);
 
         while (keepGoing) {
-            displayMenu();
+            System.out.println("What Workout would you like to log?");
             command = input.nextLine();
-            command = command.toLowerCase();
+            if (command == "") {
+                input.nextLine();
+            }
 
             logExercise(command);
         }
@@ -36,35 +38,28 @@ public class LiftApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: logs exercise, then reps, then adds them to a list of exercises
+    // EFFECTS: logs the exercise, weight, and reps
     private void logExercise(String exercise) {
         Exercise newLift = new Exercise(exercise);
+
+        // Input weight
         System.out.print("What weight did you do?\n");
         int weightAmount = input.nextInt();
+        newLift.addWeight(weightAmount);
 
-        logWeight(newLift,weightAmount);
-    }
-
-    private void logWeight(Exercise lift, int weightAmount) {
-        lift.addWeight(weightAmount);
+        // Input reps
         System.out.print("For how many reps?\n");
         int repsAmount = input.nextInt();
+        newLift.addReps(repsAmount);
 
-        logReps(lift, repsAmount);
-    }
-
-    private void logReps(Exercise lift, int repsAmount) {
-        lift.addReps(repsAmount);
-        printExercise(lift);
+        // Print the exercise log
+        printExercise(newLift);
     }
 
     private void printExercise(Exercise lift) {
-        workouts.add("Logged exercise " + lift.getExercise() 
-        + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
+        workouts.add("Logged exercise " + lift.getExercise()
+                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
         System.out.println(workouts);
     }
 
-    private void displayMenu() {
-        System.out.println("\nWhat Workout would you like to log?");
-    }
 }
