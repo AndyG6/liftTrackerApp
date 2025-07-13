@@ -11,7 +11,7 @@ As someone who trains regularly, I’ve found that progressive overload, which i
  
 # User Stories
 
--As a user, I want to be able to add an exercise entry to my workout log, including the exercise name, number of sets, number of reps, and weight lifted.
--As a user, I want to be able to view a list of all my logged workouts, organized by date or workout split, so I can track my training over time.
--As a user, I want to be able to create and save custom exercises to my exercise library, in addition to selecting from a set of common default exercises.
--As a user, I want to be able to see a chart or graph that shows my strength progress over time for a specific exercise (e.g., how much my bench press weight has increased).
+- As a user, I want to be able to add an exercise entry to my workout log, including the exercise name, number of sets, number of reps, and weight lifted.
+- As a user, I want to be able to view a list of all my logged workouts, organized by date or workout split, so I can track my training over time.
+- As a user, I want to be able to create and save custom exercises to my exercise library, in addition to selecting from a set of common default exercises.
+- As a user, I want to be able to see a chart or graph that shows my strength progress over time for a specific exercise (e.g., how much my bench press weight has increased).
