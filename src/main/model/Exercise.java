@@ -3,18 +3,24 @@ package model;
 public class Exercise {
     // private static int nextWorkoutId = 1;
     // private int id;
+    private String date;
     private String exercise;
     private int weight;
     private int reps;
 
     // REQUIRES: exercises string not be null or empty, sets and reps must be ints
-    // EFFECTS: exercise be called with its exercise type, sets and reps to 0
-    public Exercise(String exerciseName) {
-        exercise = exerciseName;
+    // EFFECTS: exercise be called with its exercise type, sets and reps to 0, exercise to empty
+    public Exercise(String date) {
+        this.date = date;
+        exercise = "";
         weight = 0;
         reps = 0;
     }
 
+    public String getDate() {
+        return date;
+    }
+    
     public String getExercise() {
         return exercise;
     }
@@ -25,6 +31,11 @@ public class Exercise {
 
     public int getReps() {
         return reps;
+    }
+
+    public String addExercise(String name) {
+        exercise = name;
+        return exercise;
     }
 
     public int addWeight(int amount) {
