@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ExerciseTest {
+public class ExerciseTest {
     private Exercise exercise;
 
     @BeforeEach

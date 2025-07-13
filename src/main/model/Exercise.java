@@ -1,8 +1,6 @@
 package model;
 
 public class Exercise {
-    // private static int nextWorkoutId = 1;
-    // private int id;
     private String date;
     private String exercise;
     private int weight;

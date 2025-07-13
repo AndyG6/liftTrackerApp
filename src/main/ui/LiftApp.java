@@ -1,18 +1,18 @@
 package ui;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 import model.Exercise;
+import model.Workouts;
 
 // Workout tracker App
 public class LiftApp {
-    private ArrayList<Exercise> workouts;
     private Scanner input;
+    private Workouts workouts;
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
     public LiftApp() {
-        workouts = new ArrayList<>();
+        workouts = new Workouts();
         runLift();
     }
 
@@ -57,36 +57,18 @@ public class LiftApp {
             } else if (command.equals("1")) {
             System.out.println("What exercise would you like to see?");
             command = input.nextLine();    
-            getExercises(command);
+            workouts.getExercises(command);
             } else if (command.equals("2")) {
             System.out.println("What date would you like to see?");
             command = input.nextLine();  
-            getWorkouts(command);
+            workouts.getWorkouts(command);
             } else if (command.equals("3")) {
-            workoutHistory();
+            workouts.workoutHistory();
         } else {
             System.out.println("Selection not valid...");
         }
     }
 
-    // EFFECTS: returns the history of a certain exercise type
-    private void getExercises(String exWanted) {
-        for (Exercise i: workouts) {
-            if (i.getExercise().equals(exWanted)) {
-                printExercise(i);
-            }
-        }
-    }
-
-    // EFFECTS: returns the history of workouts by date
-    private void getWorkouts(String dateWanted) {
-        for (Exercise i: workouts) {
-            if (i.getDate().equals(dateWanted)) {
-                printExercise(i);
-            }
-        }
-    }
-    
     // REQUIRES: the date input be a valid date format (MM/DD/YY)
     // MODIFIES: this
     // EFFECTS: logs the exercise, weight, and reps
@@ -110,17 +92,8 @@ public class LiftApp {
         workouts.add(newLift);
 
         // Print the exercise log
-        printExercise(newLift);
+        workouts.printExercise(newLift);
     }
 
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    private void printExercise(Exercise lift) {
-        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
-                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
-    }
-    private void workoutHistory() {
-        for (Exercise ex : workouts) {
-            printExercise(ex);
-        }
-    }
+    
 }
