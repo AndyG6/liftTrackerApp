@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Workouts {
     private ArrayList<Exercise> workouts;
-    
+
     // EFFECTS: Initializes a workout list with no items
     public Workouts() {
         workouts = new ArrayList<>();
@@ -14,33 +14,31 @@ public class Workouts {
     public void add(Exercise exercise) {
         workouts.add(exercise);
     }
-    
+
     // EFFECTS: returns the history of a certain exercise type
-    public void getExercises(String exWanted) {
+    public ArrayList<Exercise> getExercises(String exWanted) {
+        ArrayList<Exercise> tempList = new ArrayList<Exercise>();
         for (Exercise i: workouts) {
             if (i.getExercise().equals(exWanted)) {
-                printExercise(i);
+                tempList.add(i);
             }
         }
+        return tempList;
     }
 
     // EFFECTS: returns the history of workouts by date
-    public void getWorkouts(String dateWanted) {
+    public ArrayList<Exercise> getWorkouts(String dateWanted) {
+        ArrayList<Exercise> tempList = new ArrayList<Exercise>();
         for (Exercise i: workouts) {
             if (i.getDate().equals(dateWanted)) {
-                printExercise(i);
+                tempList.add(i);
             }
         }
+        return tempList;
     }
 
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    public void printExercise(Exercise lift) {
-        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
-                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
-    }
-    public void workoutHistory() {
-        for (Exercise ex : workouts) {
-            printExercise(ex);
-        }
+
+    public ArrayList<Exercise> workoutHistory() {
+        return workouts;
     }
 }

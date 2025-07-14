@@ -1,5 +1,6 @@
 package ui;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import model.Exercise;
 import model.Workouts;
@@ -57,13 +58,13 @@ public class LiftApp {
             } else if (command.equals("1")) {
             System.out.println("What exercise would you like to see?");
             command = input.nextLine();    
-            workouts.getExercises(command);
+            printExercises(command);
             } else if (command.equals("2")) {
             System.out.println("What date would you like to see?");
             command = input.nextLine();  
-            workouts.getWorkouts(command);
+            printWorkouts(command);
             } else if (command.equals("3")) {
-            workouts.workoutHistory();
+            workoutHistory();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -92,7 +93,35 @@ public class LiftApp {
         workouts.add(newLift);
 
         // Print the exercise log
-        workouts.printExercise(newLift);
+        logExercise(newLift);
+    }
+    
+    // EFFECTS: returns the history of a certain exercise type
+    public void printExercises(String exWanted) {
+        printQuery(workouts.getExercises(exWanted));
+    }
+
+    // EFFECTS: returns the history of workouts by date
+    public void printWorkouts(String dateWanted) {
+        printQuery(workouts.getWorkouts(dateWanted));
+    }
+
+    
+    public void workoutHistory() {
+        printQuery(workouts.workoutHistory());
+    }
+
+    // EFFECTS: Prints the logged exercise and adds it to list of workouts
+    private void logExercise(Exercise lift) {
+        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
+                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
+    }
+
+    // EFFECTS: Prints the logged exercise and adds it to list of workouts
+    private void printQuery(ArrayList<Exercise> lifts) {
+        for (Exercise e : lifts) {
+            logExercise(e);
+        }
     }
 
     
