@@ -39,6 +39,7 @@ public class LiftApp {
         System.out.println("\nGoodbye!");
     }
 
+    // EFFECTS: displays the main menu to the user
     private void displayMenu() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("\t1. See exercises"); // Sets and reps sorted by exercise
@@ -55,22 +56,22 @@ public class LiftApp {
             System.out.println("What today's date?");
             command = input.nextLine();
             logExercise(command);
-            } else if (command.equals("1")) {
+        } else if (command.equals("1")) {
             System.out.println("What exercise would you like to see?");
-            command = input.nextLine();    
+            command = input.nextLine();
             printExercises(command);
-            } else if (command.equals("2")) {
+        } else if (command.equals("2")) {
             System.out.println("What date would you like to see?");
-            command = input.nextLine();  
+            command = input.nextLine();
             printWorkouts(command);
-            } else if (command.equals("3")) {
-            workoutHistory();
+        } else if (command.equals("3")) {
+            printWorkoutHistory();
         } else {
             System.out.println("Selection not valid...");
         }
     }
 
-    // REQUIRES: the date input be a valid date format (MM/DD/YY)
+    // REQUIRES: the date input be a valid date format (MM/DD/YY) and the reps and weights be integers
     // MODIFIES: this
     // EFFECTS: logs the exercise, weight, and reps
     private void logExercise(String date) {
@@ -95,7 +96,13 @@ public class LiftApp {
         // Print the exercise log
         logExercise(newLift);
     }
-    
+
+   // EFFECTS: prints the details of a logged exercise to the console
+    private void logExercise(Exercise lift) {
+        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
+                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
+    }
+
     // EFFECTS: returns the history of a certain exercise type
     public void printExercises(String exWanted) {
         printQuery(workouts.getExercises(exWanted));
@@ -106,15 +113,9 @@ public class LiftApp {
         printQuery(workouts.getWorkouts(dateWanted));
     }
 
-    
-    public void workoutHistory() {
+    // EFFECTS: prints the full workout history to the console
+    public void printWorkoutHistory() {
         printQuery(workouts.workoutHistory());
-    }
-
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    private void logExercise(Exercise lift) {
-        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
-                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
     }
 
     // EFFECTS: Prints the logged exercise and adds it to list of workouts
@@ -124,5 +125,4 @@ public class LiftApp {
         }
     }
 
-    
 }
