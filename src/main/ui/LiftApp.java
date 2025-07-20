@@ -19,7 +19,7 @@ public class LiftApp {
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
-    public LiftApp() throws FileNotFoundException{
+    public LiftApp() throws FileNotFoundException {
         workouts = new Workouts();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
@@ -66,23 +66,23 @@ public class LiftApp {
             System.out.println("What today's date?");
             command = input.nextLine();
             logExercise(command);
-            } else if (command.equals("1")) {
+        } else if (command.equals("1")) {
             System.out.println("What exercise would you like to see?");
-            command = input.nextLine();    
+            command = input.nextLine();
             printExercises(command);
-            } else if (command.equals("2")) {
+        } else if (command.equals("2")) {
             System.out.println("What date would you like to see?");
-            command = input.nextLine();  
+            command = input.nextLine();
             printWorkouts(command);
-            } else if (command.equals("3")) {
+        } else if (command.equals("3")) {
             workoutHistory();
-            } else if (command.equals("5")) {
+        } else if (command.equals("5")) {
             saveWorkouts();
-            } else if (command.equals("6")) {
+        } else if (command.equals("6")) {
             loadWorkouts();
-            } else {
+        } else {
             System.out.println("Selection not valid...");
-            }
+        }
     }
 
     // EFFECTS: save workout to file
@@ -131,9 +131,15 @@ public class LiftApp {
         workouts.add(newLift);
 
         // Print the exercise log
-        logExercise(newLift);
+        printExercise(newLift);
     }
     
+    // EFFECTS: Prints the logged exercise and adds it to list of workouts
+    private void printExercise(Exercise lift) {
+        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
+                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
+    }
+
     // EFFECTS: returns the history of a certain exercise type
     public void printExercises(String exWanted) {
         printQuery(workouts.getExercises(exWanted));
@@ -144,23 +150,15 @@ public class LiftApp {
         printQuery(workouts.getWorkouts(dateWanted));
     }
 
-    
     public void workoutHistory() {
         printQuery(workouts.workoutHistory());
     }
 
     // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    private void logExercise(Exercise lift) {
-        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
-                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
-    }
-
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
     private void printQuery(ArrayList<Exercise> lifts) {
         for (Exercise e : lifts) {
-            logExercise(e);
+            printExercise(e);
         }
     }
 
-    
 }
