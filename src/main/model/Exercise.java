@@ -1,6 +1,10 @@
 package model;
 
-public class Exercise {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Exercise implements Writable {
     private String date;
     private String exercise;
     private int weight;
@@ -45,4 +49,13 @@ public class Exercise {
         reps += amount;
         return reps;
     }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        // json.put("name", name);
+        // json.put("category", category);
+        return json;
+    }
+
 }

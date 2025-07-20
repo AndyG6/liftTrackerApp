@@ -29,7 +29,7 @@ public class LiftApp {
             displayMenu();
             command = input.nextLine();
 
-            if (command.equals("5")) {
+            if (command.equals("q")) {
                 keepGoing = false;
             } else {
                 processCommand(command);
@@ -45,7 +45,9 @@ public class LiftApp {
         System.out.println("\t2. See workouts by date"); // Sets, reps, and exercises sorted by date
         System.out.println("\t3. See workout history"); // Makes new workout with date
         System.out.println("\t4. Log new workout"); // Makes new workout with date
-        System.out.println("\t5. Quit");
+        System.out.println("\t5. Save exercises to file"); // Save exercises to file
+        System.out.println("\t6. Loads exercises from file"); // Loads exercises from file
+        System.out.println("\tq. Quit");
     }
 
     // MODIFIES: this
@@ -65,9 +67,26 @@ public class LiftApp {
             printWorkouts(command);
             } else if (command.equals("3")) {
             workoutHistory();
-        } else {
+            } else if (command.equals("5")) {
+            saveWorkouts();
+            } else if (command.equals("6")) {
+            loadWorkouts();
+            } else {
             System.out.println("Selection not valid...");
-        }
+            }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads workroom from file
+    private void loadWorkouts() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'loadWorkouts'");
+    }
+
+    // EFFECTS: save workroom to file
+    private void saveWorkouts() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'saveWorkouts'");
     }
 
     // REQUIRES: the date input be a valid date format (MM/DD/YY)
