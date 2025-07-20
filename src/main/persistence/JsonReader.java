@@ -22,49 +22,51 @@ public class JsonReader {
 
     // EFFECTS: reads workroom from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public Workouts read() // throws IOException 
-    {
-        // String jsonData = readFile(source);
-        // JSONObject jsonObject = new JSONObject(jsonData);
-        // return parseWorkRoom(jsonObject);
+    public Workouts read() throws IOException {
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseWorkouts(jsonObject);
     }
 
     // EFFECTS: reads source file as string and returns it
-    private String readFile(String source) // throws IOException 
-    {
-        // StringBuilder contentBuilder = new StringBuilder();
+    private String readFile(String source) throws IOException {
+        StringBuilder contentBuilder = new StringBuilder();
 
-        // try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
-        //     stream.forEach(s -> contentBuilder.append(s));
-        // }
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
 
-        // return contentBuilder.toString();
+        return contentBuilder.toString();
     }
 
-    // EFFECTS: parses workroom from JSON object and returns it
-    private Workouts parseWorkRoom(JSONObject jsonObject) {
-        // String name = jsonObject.getString("name");
-        // WorkRoom wr = new WorkRoom(name);
-        // addThingies(wr, jsonObject);
-        // return wr;
+    // EFFECTS: parses workout from JSON object and returns it
+    private Workouts parseWorkouts(JSONObject jsonObject) {
+        Workouts wo = new Workouts();
+        addExercises(wo, jsonObject);
+        return wo;
+    }
+
+    // MODIFIES: wo
+    // EFFECTS: parses exercises from JSON object and adds them to workouts
+    private void addExercises(Workouts wo, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("workouts");
+        for (Object json : jsonArray) {
+            JSONObject nextExercise = (JSONObject) json;
+            addExercise(wo, nextExercise);
+        }
     }
 
     // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
-    private void addThingies(Workouts w, JSONObject jsonObject) {
-        // JSONArray jsonArray = jsonObject.getJSONArray("thingies");
-        // for (Object json : jsonArray) {
-        //     JSONObject nextThingy = (JSONObject) json;
-        //     addThingy(wr, nextThingy);
-        // }
-    }
-
-    // MODIFIES: wr
-    // EFFECTS: parses thingy from JSON object and adds it to workroom
-    private void addThingy(Workouts wo, JSONObject jsonObject) {
-        // String name = jsonObject.getString("name");
-        // Category category = Category.valueOf(jsonObject.getString("category"));
-        // Thingy thingy = new Thingy(name, category);
-        // wr.addThingy(thingy);
+    // EFFECTS: parses exercise from JSON object and adds it to workroom
+    private void addExercise(Workouts wo, JSONObject jsonObject) {
+        String date = jsonObject.getString("date");
+        String exercise = jsonObject.getString("exercise");
+        Integer weight = jsonObject.getInt("weight");
+        Integer reps = jsonObject.getInt("reps");
+        Exercise e = new Exercise(date);
+        e.addExercise(exercise);
+        e.addWeight(weight);
+        e.addReps(reps);
+        wo.add(e);
     }
 }

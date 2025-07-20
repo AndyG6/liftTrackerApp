@@ -49,7 +49,6 @@ public class Workouts implements Writable {
     }
 
     // EFFECTS: returns the history of workouts
-    // TODO: IMPLEMENT THE # OF EX IN WORKOUTS
     public int numExercises() {
         return workouts.size();
     }
@@ -57,8 +56,7 @@ public class Workouts implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        // json.put("name", name);
-        // json.put("thingies", thingiesToJson());
+        json.put("workouts", workoutsToJson());
         return json;
     }
 

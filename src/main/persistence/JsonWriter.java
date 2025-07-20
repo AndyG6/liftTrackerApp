@@ -7,7 +7,7 @@ import java.io.*;
 
 // Represents a writer that writes JSON representation of workroom to file
 public class JsonWriter {
-    // private static final int TAB = 4;
+    private static final int TAB = 4;
     private PrintWriter writer;
     private String destination;
 
@@ -19,16 +19,16 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: opens writer; throws FileNotFoundException if destination file cannot
     // be opened for writing
-    public void open() // throws FileNotFoundException 
+    public void open() throws FileNotFoundException 
     {
-        // writer = new PrintWriter(new File(destination));
+        writer = new PrintWriter(new File(destination));
     }
 
     // MODIFIES: this
-    // EFFECTS: writes JSON representation of workroom to file
+    // EFFECTS: writes JSON representation of workouts to file
     public void write(Workouts wo) {
-        // JSONObject json = wr.toJson();
-        // saveToFile(json.toString(TAB));
+        JSONObject json = wo.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this

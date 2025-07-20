@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,14 +13,12 @@ class JsonWriterTest extends JsonTest {
 
     @Test
     void testWriterInvalidFile() {
-        Workouts wo = new Workouts();
         JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
-        writer.open();
-        fail("IOException was expected");
+        assertThrows(IOException.class, () -> writer.open());
     }
 
     @Test
-    void testWriterEmptyWorkout() {
+    void testWriterEmptyWorkout() throws IOException {
         Workouts wo = new Workouts();
         JsonWriter writer = new JsonWriter("./data/testWriterEmptyWorkout.json");
         writer.open();
@@ -34,7 +31,7 @@ class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterGeneralWorkout() {
+    void testWriterGeneralWorkout() throws IOException {
         Workouts wo = new Workouts();
         wo.add(new Exercise("07-01-2025"));
         wo.add(new Exercise("07-02-2025"));
@@ -53,6 +50,6 @@ class JsonWriterTest extends JsonTest {
         wo = reader.read();
         assertEquals(2, exercises.size());
         checkExercise("07-01-2025","Bicep Curls", 135, 4, exercises.get(0));
-        checkExercise("07-01-2025","Squat", 275, 6, exercises.get(1));
+        checkExercise("07-02-2025","Squat", 275, 6, exercises.get(1));
     }
 }

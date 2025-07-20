@@ -1,0 +1,14 @@
+{"workouts": [
+    {
+        "date": "07-01-2025",
+        "reps": 4,
+        "exercise": "Bicep Curls",
+        "weight": 135
+    },
+    {
+        "date": "07-02-2025",
+        "reps": 6,
+        "exercise": "Squat",
+        "weight": 275
+    }
+]}

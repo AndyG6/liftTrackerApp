@@ -64,8 +64,10 @@ public class Exercise implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        // json.put("name", name);
-        // json.put("category", category);
+        json.put("date", date);
+        json.put("exercise", exercise);
+        json.put("weight", weight);
+        json.put("reps", reps);
         return json;
     }
 

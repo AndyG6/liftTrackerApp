@@ -1,19 +1,28 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import model.Exercise;
 import model.Workouts;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Workout tracker App
 public class LiftApp {
+    private static final String JSON_STORE = "./data/workout.json";
     private Scanner input;
     private Workouts workouts;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
-    public LiftApp() {
+    public LiftApp() throws FileNotFoundException{
         workouts = new Workouts();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runLift();
     }
 
@@ -76,17 +85,27 @@ public class LiftApp {
             }
     }
 
-    // MODIFIES: this
-    // EFFECTS: loads workroom from file
-    private void loadWorkouts() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadWorkouts'");
+    // EFFECTS: save workout to file
+    private void saveWorkouts() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(workouts);
+            jsonWriter.close();
+            System.out.println("Saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
-    // EFFECTS: save workroom to file
-    private void saveWorkouts() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveWorkouts'");
+    // MODIFIES: this
+    // EFFECTS: loads workouts from file
+    private void loadWorkouts() {
+        try {
+            workouts = jsonReader.read();
+            System.out.println("Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 
     // REQUIRES: the date input be a valid date format (MM/DD/YY)
