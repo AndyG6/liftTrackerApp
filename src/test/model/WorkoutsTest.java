@@ -27,19 +27,19 @@ public class WorkoutsTest {
     // }
 
     @Test
-    public void testConstructor() {
+    void testConstructor() {
         assertTrue(workouts.workoutHistory().isEmpty());
     }
 
     @Test
-    public void testAddExercise() {
+    void testAddExercise() {
         workouts.add(e1);
         assertEquals(1, workouts.workoutHistory().size());
         assertEquals(e1, workouts.workoutHistory().get(0));
     }
 
     @Test
-    public void testGetExercisesByName() {
+    void testGetExercisesByName() {
         e1.addExercise("Bench Press");
         e2.addExercise("Shoulder Press");
         e3.addExercise("Bench Press");
@@ -54,7 +54,7 @@ public class WorkoutsTest {
     }
 
     @Test
-    public void testGetWorkoutsByDate() {
+    void testGetWorkoutsByDate() {
         workouts.add(e1);
         workouts.add(e2);
         workouts.add(e3);
@@ -66,7 +66,7 @@ public class WorkoutsTest {
     }
 
     @Test
-    public void testWorkoutHistory() {
+    void testWorkoutHistory() {
         workouts.add(e1);
         workouts.add(e2);
         assertEquals(2, workouts.workoutHistory().size());
