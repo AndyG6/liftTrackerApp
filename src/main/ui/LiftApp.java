@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 
@@ -26,9 +26,12 @@ public class LiftApp extends JFrame {
     private static final double SCREEN_WIDTH = (SCREEN_SIZE.width * 0.3);
     private static final double SCREEN_HEIGHT = (SCREEN_SIZE.height * 0.45);
     private Scanner input;
-    private Workouts workouts;
+    protected Workouts workouts;
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
+    private JPanel sidebar;
+    private JPanel mainPanel;
+    private LogExercises logExercisePanel;
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
@@ -37,20 +40,34 @@ public class LiftApp extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setPreferredSize(new Dimension((int) SCREEN_WIDTH, (int) SCREEN_HEIGHT));
         setLayout(new BorderLayout());
-        JPanel sidebar = new JPanel();
-        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-        sidebar.setBackground(Color.LIGHT_GRAY);
+        workouts = new Workouts();
+        logExercisePanel = new LogExercises(workouts);
+        sidebar = createSideBar();
 
-        JPanel mainPanel = new JPanel();
+        mainPanel = new JPanel();
+        mainPanel.setLayout(new BorderLayout());
+        mainPanel.add(logExercisePanel, BorderLayout.CENTER);
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, sidebar, mainPanel);
         splitPane.setDividerLocation((int) (SCREEN_WIDTH * 0.3)); // initial divider
         splitPane.setResizeWeight(0.3); // sidebar keeps size 30% of main panel
         add(splitPane, BorderLayout.CENTER);
 
+        pack();
+        setLocationRelativeTo(null);
+        setVisible(true);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+        runLift();
+    }
+
+    private JPanel createSideBar() {
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(new GridLayout(6, 1));
+        sidebar.setBackground(Color.LIGHT_GRAY);
         JButton homeButton = createSidebarButton("Home");
-        JButton dateView = createSidebarButton("View Exercises by Date");
+        JButton dateView = createSidebarButton("View by Date");
         JButton exerciseView = createSidebarButton("View exercises");
-        JButton historyView = createSidebarButton("View workout history");
+        JButton historyView = createSidebarButton("View history");
         JButton saveButton = createSidebarButton("Save");
         JButton loadButton = createSidebarButton("Load");
         sidebar.add(homeButton);
@@ -59,15 +76,31 @@ public class LiftApp extends JFrame {
         sidebar.add(historyView);
         sidebar.add(saveButton);
         sidebar.add(loadButton);
+        saveButton.addActionListener(e -> saveWorkouts());
+        loadButton.addActionListener(e -> loadWorkouts());
+        return sidebar;
+    }
 
-        pack();
-        setLocationRelativeTo(null);
-        setVisible(true);
 
-        workouts = new Workouts();
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
-        runLift();
+    // MODIFIES: this
+    // EFFECTS: creates all panels
+    // private void createAllPanels() {
+    //     // Each panel is its own class that extends JPanel (LogExercise panel created at start)
+    //     dateViewPanel = new DateView(workouts); // New class
+    //     exerciseViewPanel = new ExerciseView(workouts); // New class
+    //     historyPanel = new HistoryView(workouts); // New class
+    //     savePanel = new SaveView(); // New class
+    //     loadPanel = new LoadView(); // New class
+    // }
+
+    // MODIFIES: mainPanel
+    // EFFECTS: Swaps the mainpanel with the parameter panel
+    private JPanel switchPanel(JPanel panel) {
+        mainPanel.removeAll();
+        mainPanel.add(panel);
+        mainPanel.revalidate();
+        mainPanel.repaint();
+        return panel;
     }
 
     // MODIFIES: this
@@ -90,6 +123,24 @@ public class LiftApp extends JFrame {
         }
 
         System.out.println("\nGoodbye!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates a button which fills the entire area it is designated to be
+    // in
+    private JButton createSidebarButton(String text) {
+        JButton button = new JButton(text);
+        button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height));
+        button.setFocusPainted(false); // Removes dotted focus border
+        button.setBorderPainted(false); // Hides the border outline
+        button.setContentAreaFilled(false); // Makes background transparent
+        button.setOpaque(false); // Ensures transparency
+        button.setAlignmentX(Component.CENTER_ALIGNMENT); // Keeps them centered
+
+        button.setFont(new Font("SansSerif", Font.PLAIN, 16));
+        button.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20)); // top, left, bottom, right
+        return button;
     }
 
     private void displayMenu() {
@@ -203,25 +254,6 @@ public class LiftApp extends JFrame {
         for (Exercise e : lifts) {
             printExercise(e);
         }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: creates a button which fills the entire area it is designated to be
-    // in
-    private JButton createSidebarButton(String text) {
-        JButton button = new JButton(text);
-        button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height));
-        button.setFocusPainted(false); // Removes dotted focus border
-        button.setBorderPainted(false); // Hides the border outline
-        button.setContentAreaFilled(false); // Makes background transparent
-        button.setOpaque(false); // Ensures transparency
-        button.setAlignmentX(Component.CENTER_ALIGNMENT); // Keeps them centered if using BoxLayout
-
-        // Optional: Add padding & font styling
-        button.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        button.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20)); // top, left, bottom, right
-        return button;
     }
 
 }
