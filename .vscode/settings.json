@@ -3,9 +3,14 @@
         "src/main",
         "src/test"
     ],
-    "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
+    ],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Users\\Zeyug\\Videos\\Desktop\\jfreechart-1.0.19\\lib\\jcommon-1.0.23.jar",
+        "c:\\Users\\Zeyug\\Videos\\Desktop\\jfreechart-1.0.19\\lib\\jfreechart-1.0.19.jar"
     ],
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
     "java.checkstyle.version": "10.2"

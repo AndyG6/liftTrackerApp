@@ -157,8 +157,8 @@ public class LogExercises extends JPanel {
 
     private javax.swing.border.Border createFieldBorder() {
         return BorderFactory.createCompoundBorder(
-                BorderFactory.createEmptyBorder(10, 10, 8, 10),
-                BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+                BorderFactory.createLineBorder(Color.LIGHT_GRAY),
+                BorderFactory.createEmptyBorder(10, 10, 8, 10));
     }
 
 }

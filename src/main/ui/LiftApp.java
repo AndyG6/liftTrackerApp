@@ -32,6 +32,7 @@ public class LiftApp extends JFrame {
     private JPanel sidebar;
     private JPanel mainPanel;
     private LogExercises logExercisePanel;
+    private HistoryView historyViewPanel;
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
@@ -42,6 +43,7 @@ public class LiftApp extends JFrame {
         setLayout(new BorderLayout());
         workouts = new Workouts();
         logExercisePanel = new LogExercises(workouts);
+        createAllPanels();
         sidebar = createSideBar();
 
         mainPanel = new JPanel();
@@ -78,20 +80,22 @@ public class LiftApp extends JFrame {
         sidebar.add(loadButton);
         saveButton.addActionListener(e -> saveWorkouts());
         loadButton.addActionListener(e -> loadWorkouts());
+        homeButton.addActionListener(e -> switchPanel(logExercisePanel));
+        historyView.addActionListener(e -> switchPanel(historyViewPanel));
         return sidebar;
     }
 
 
     // MODIFIES: this
     // EFFECTS: creates all panels
-    // private void createAllPanels() {
-    //     // Each panel is its own class that extends JPanel (LogExercise panel created at start)
-    //     dateViewPanel = new DateView(workouts); // New class
-    //     exerciseViewPanel = new ExerciseView(workouts); // New class
-    //     historyPanel = new HistoryView(workouts); // New class
-    //     savePanel = new SaveView(); // New class
-    //     loadPanel = new LoadView(); // New class
-    // }
+    private void createAllPanels() {
+        // Each panel is its own class that extends JPanel (LogExercise panel created at start)
+        // dateViewPanel = new DateView(workouts); // New class
+        // exerciseViewPanel = new ExerciseView(workouts); // New class
+        historyViewPanel = new HistoryView(workouts); // New class
+        // savePanel = new SaveView(); // New class
+        // loadPanel = new LoadView(); // New class
+    }
 
     // MODIFIES: mainPanel
     // EFFECTS: Swaps the mainpanel with the parameter panel
@@ -143,6 +147,10 @@ public class LiftApp extends JFrame {
         return button;
     }
 
+    private void showSuccess(String message) {
+        JOptionPane.showMessageDialog(this, message, "Success", JOptionPane.INFORMATION_MESSAGE);
+    }
+
     private void displayMenu() {
         System.out.println("\nWhat would you like to do?");
         System.out.println("\t1. See exercises"); // Sets and reps sorted by exercise
@@ -187,6 +195,7 @@ public class LiftApp extends JFrame {
             jsonWriter.write(workouts);
             jsonWriter.close();
             System.out.println("Saved to " + JSON_STORE);
+            showSuccess("Saved to" + JSON_STORE);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write to file: " + JSON_STORE);
         }
@@ -198,6 +207,7 @@ public class LiftApp extends JFrame {
         try {
             workouts = jsonReader.read();
             System.out.println("Loaded from " + JSON_STORE);
+            showSuccess("Loaded from" + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
