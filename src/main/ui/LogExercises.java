@@ -14,10 +14,12 @@ public class LogExercises extends JPanel {
     private JTextField repsField;
     private JButton logButton;
     private JButton clearButton;
+    private LiftApp parentApp;
 
     // Constructor takes the workouts object to log exercises to
-    public LogExercises(Workouts workouts) {
+    public LogExercises(Workouts workouts, LiftApp parentApp) {
         this.workouts = workouts;
+        this.parentApp = parentApp;
         setLayout(new BorderLayout());
         setBackground(Color.WHITE);
 
@@ -27,7 +29,6 @@ public class LogExercises extends JPanel {
     }
 
     private void initializeComponents() {
-        // Input fields
         dateField = new JTextField();
         dateField.setFont(new Font("SansSerif", Font.PLAIN, 14));
         dateField.setBorder(createFieldBorder());
@@ -59,15 +60,12 @@ public class LogExercises extends JPanel {
     }
 
     private void setupLayout() {
-        // Title
         JLabel titleLabel = new JLabel("Log New Exercise", JLabel.LEFT);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 0));
 
-        // Input form
         JPanel formPanel = createFormPanel();
 
-        // Main layout
         add(titleLabel, BorderLayout.NORTH);
         add(formPanel, BorderLayout.CENTER);
     }
@@ -77,7 +75,7 @@ public class LogExercises extends JPanel {
         formPanel.setBackground(Color.WHITE);
         formPanel.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
 
-        // Input fields in center
+        // Input fields in CENTER
         JPanel fieldsPanel = new JPanel(new GridLayout(4, 2, 10, 15));
         fieldsPanel.setBackground(Color.WHITE);
 
@@ -90,7 +88,7 @@ public class LogExercises extends JPanel {
         fieldsPanel.add(new JLabel("Reps:"));
         fieldsPanel.add(repsField);
 
-        // Buttons at bottom
+        // Buttons at south
         JPanel buttonPanel = new JPanel(new FlowLayout());
         buttonPanel.setBackground(Color.WHITE);
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(30, 0, 0, 0));
@@ -107,7 +105,6 @@ public class LogExercises extends JPanel {
         logButton.addActionListener(e -> logExercise());
         clearButton.addActionListener(e -> clearFields());
 
-        // Enter key in any field triggers log
         ActionListener enterAction = e -> logExercise();
         dateField.addActionListener(enterAction);
         exerciseField.addActionListener(enterAction);
@@ -116,7 +113,6 @@ public class LogExercises extends JPanel {
     }
 
     private void logExercise() {
-        // Get input values
         String date = dateField.getText().trim();
         String exerciseName = exerciseField.getText().trim();
         String weightText = weightField.getText().trim();
@@ -125,15 +121,13 @@ public class LogExercises extends JPanel {
         int weight = Integer.parseInt(weightText);
         int reps = Integer.parseInt(repsText);
 
-        // Create and add exercise
         Exercise newExercise = new Exercise(date);
         newExercise.addExercise(exerciseName);
         newExercise.addWeight(weight);
         newExercise.addReps(reps);
-
         workouts.add(newExercise);
+        parentApp.createAllPanels();
 
-        // Show success and update display
         showSuccess(printExercise(newExercise));
         clearFields();
     }
@@ -142,7 +136,7 @@ public class LogExercises extends JPanel {
         exerciseField.setText("");
         weightField.setText("");
         repsField.setText("");
-        dateField.requestFocus(); // Focus back to first field
+        dateField.requestFocus();
     }
 
     private void showSuccess(String message) {

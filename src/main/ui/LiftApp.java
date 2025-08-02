@@ -33,6 +33,8 @@ public class LiftApp extends JFrame {
     private JPanel mainPanel;
     private LogExercises logExercisePanel;
     private HistoryView historyViewPanel;
+    private ExerciseView exerciseViewPanel;
+    private DateView dateViewPanel;
 
     // EFFECTS: runs the LiftApp application and makes a workout loglist with
     // no items
@@ -42,7 +44,7 @@ public class LiftApp extends JFrame {
         setPreferredSize(new Dimension((int) SCREEN_WIDTH, (int) SCREEN_HEIGHT));
         setLayout(new BorderLayout());
         workouts = new Workouts();
-        logExercisePanel = new LogExercises(workouts);
+        logExercisePanel = new LogExercises(workouts, this);
         createAllPanels();
         sidebar = createSideBar();
 
@@ -59,7 +61,6 @@ public class LiftApp extends JFrame {
         setVisible(true);
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
-        runLift();
     }
 
     private JPanel createSideBar() {
@@ -80,21 +81,22 @@ public class LiftApp extends JFrame {
         sidebar.add(loadButton);
         saveButton.addActionListener(e -> saveWorkouts());
         loadButton.addActionListener(e -> loadWorkouts());
+        exerciseView.addActionListener(e -> switchPanel(exerciseViewPanel));
         homeButton.addActionListener(e -> switchPanel(logExercisePanel));
         historyView.addActionListener(e -> switchPanel(historyViewPanel));
+        dateView.addActionListener(e -> switchPanel(dateViewPanel));
         return sidebar;
     }
 
 
     // MODIFIES: this
     // EFFECTS: creates all panels
-    private void createAllPanels() {
+    protected void createAllPanels() {
         // Each panel is its own class that extends JPanel (LogExercise panel created at start)
-        // dateViewPanel = new DateView(workouts); // New class
-        // exerciseViewPanel = new ExerciseView(workouts); // New class
+        dateViewPanel = new DateView(workouts); // New class
+        exerciseViewPanel = new ExerciseView(workouts); // New class
+        logExercisePanel = new LogExercises(workouts, this); // New class
         historyViewPanel = new HistoryView(workouts); // New class
-        // savePanel = new SaveView(); // New class
-        // loadPanel = new LoadView(); // New class
     }
 
     // MODIFIES: mainPanel
@@ -105,28 +107,6 @@ public class LiftApp extends JFrame {
         mainPanel.revalidate();
         mainPanel.repaint();
         return panel;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: processes user input
-    private void runLift() {
-        boolean keepGoing = true;
-        String command;
-
-        input = new Scanner(System.in);
-
-        while (keepGoing) {
-            displayMenu();
-            command = input.nextLine();
-
-            if (command.equals("q")) {
-                keepGoing = false;
-            } else {
-                processCommand(command);
-            }
-        }
-
-        System.out.println("\nGoodbye!");
     }
 
     // MODIFIES: this
@@ -151,43 +131,6 @@ public class LiftApp extends JFrame {
         JOptionPane.showMessageDialog(this, message, "Success", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private void displayMenu() {
-        System.out.println("\nWhat would you like to do?");
-        System.out.println("\t1. See exercises"); // Sets and reps sorted by exercise
-        System.out.println("\t2. See workouts by date"); // Sets, reps, and exercises sorted by date
-        System.out.println("\t3. See workout history"); // Makes new workout with date
-        System.out.println("\t4. Log new workout"); // Makes new workout with date
-        System.out.println("\t5. Save exercises to file"); // Save exercises to file
-        System.out.println("\t6. Loads exercises from file"); // Loads exercises from file
-        System.out.println("\tq. Quit");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: processes user command
-    private void processCommand(String command) {
-        if (command.equals("4")) {
-            System.out.println("What today's date?");
-            command = input.nextLine();
-            logExercise(command);
-        } else if (command.equals("1")) {
-            System.out.println("What exercise would you like to see?");
-            command = input.nextLine();
-            printExercises(command);
-        } else if (command.equals("2")) {
-            System.out.println("What date would you like to see?");
-            command = input.nextLine();
-            printWorkouts(command);
-        } else if (command.equals("3")) {
-            workoutHistory();
-        } else if (command.equals("5")) {
-            saveWorkouts();
-        } else if (command.equals("6")) {
-            loadWorkouts();
-        } else {
-            System.out.println("Selection not valid...");
-        }
-    }
-
     // EFFECTS: save workout to file
     private void saveWorkouts() {
         try {
@@ -207,63 +150,10 @@ public class LiftApp extends JFrame {
         try {
             workouts = jsonReader.read();
             System.out.println("Loaded from " + JSON_STORE);
+            createAllPanels();
             showSuccess("Loaded from" + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
-
-    // REQUIRES: the date input be a valid date format (MM/DD/YY)
-    // MODIFIES: this
-    // EFFECTS: logs the exercise, weight, and reps
-    private void logExercise(String date) {
-        Exercise newLift = new Exercise(date);
-        System.out.println("What exercise did you do?");
-        String exercise = input.nextLine();
-        newLift.addExercise(exercise);
-        // Input weight
-        System.out.print("What weight did you do?\n");
-        int weightAmount = input.nextInt();
-        newLift.addWeight(weightAmount);
-
-        // Input reps
-        System.out.print("For how many reps?\n");
-        int repsAmount = input.nextInt();
-        input.nextLine();
-        newLift.addReps(repsAmount);
-
-        // Add the exercise to workout list
-        workouts.add(newLift);
-
-        // Print the exercise log
-        printExercise(newLift);
-    }
-
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    private void printExercise(Exercise lift) {
-        System.out.println("\n" + lift.getDate() + ": Logged exercise " + lift.getExercise()
-                + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
-    }
-
-    // EFFECTS: returns the history of a certain exercise type
-    public void printExercises(String exWanted) {
-        printQuery(workouts.getExercises(exWanted));
-    }
-
-    // EFFECTS: returns the history of workouts by date
-    public void printWorkouts(String dateWanted) {
-        printQuery(workouts.getWorkouts(dateWanted));
-    }
-
-    public void workoutHistory() {
-        printQuery(workouts.workoutHistory());
-    }
-
-    // EFFECTS: Prints the logged exercise and adds it to list of workouts
-    private void printQuery(ArrayList<Exercise> lifts) {
-        for (Exercise e : lifts) {
-            printExercise(e);
-        }
-    }
-
 }

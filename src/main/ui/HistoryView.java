@@ -26,10 +26,22 @@ public class HistoryView extends JPanel {
     }
 
     private JScrollPane createScrollPane() {
-        JTextArea textArea = new JTextArea(workoutHistory());
-        scrollPane = new JScrollPane(textArea);
-        textArea.setText(workoutHistory());
+        // JEditorPane textPane = new JEditorPane();
+        // scrollPane = new JScrollPane(textPane);
+        // te.setText(workoutHistory());
+        // return scrollPane;
+        JEditorPane editorPane = createEditorPane();
+        scrollPane = new JScrollPane(editorPane);
+        scrollPane.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         return scrollPane;
+    }
+
+    private JEditorPane createEditorPane() {
+        JEditorPane editorPane = new JEditorPane();
+        editorPane.setEditable(false);
+        editorPane.setText(workoutHistory());
+        return editorPane;
     }
 
     public String workoutHistory() {
@@ -38,7 +50,7 @@ public class HistoryView extends JPanel {
 
     // EFFECTS: Prints the logged exercise and adds it to list of workouts
     private String printQuery(ArrayList<Exercise> lifts) {
-        String exerciseList = "\n";
+        String exerciseList = "";
         for (Exercise e : lifts) {
             exerciseList = exerciseList +  e.getDate() + ": Logged exercise " + e.getExercise()
                 + " at " + e.getWeight() + "lbs for " + e.getReps() + " reps" + "\n";
@@ -47,18 +59,14 @@ public class HistoryView extends JPanel {
     }
 
     private void setupLayout() {
-        // Title
         titleLabel = new JLabel("Workout History", JLabel.LEFT);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 0));
 
-        // Scroll pane of exercises
         scrollPane = createScrollPane();
         
-        // Graph Panel
-        graphPanel = createGraph();
 
-        // Main layout
+        graphPanel = createGraph();
         add(titleLabel, BorderLayout.NORTH);
         add(scrollPane, BorderLayout.CENTER);
         add(graphPanel, BorderLayout.SOUTH);

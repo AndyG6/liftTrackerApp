@@ -10,5 +10,17 @@
         "reps": 5,
         "exercise": "Curls",
         "weight": 140
+    },
+    {
+        "date": "07-03",
+        "reps": 5,
+        "exercise": "Bench Press",
+        "weight": 225
+    },
+    {
+        "date": "07-04",
+        "reps": 5,
+        "exercise": "Bench Press",
+        "weight": 265
     }
 ]}
