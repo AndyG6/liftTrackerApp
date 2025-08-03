@@ -112,6 +112,8 @@ public class LogExercises extends JPanel {
         repsField.addActionListener(enterAction);
     }
 
+    // MODIFIES: this
+    // EFFECTS: shows a success panel
     private void logExercise() {
         String date = dateField.getText().trim();
         String exerciseName = exerciseField.getText().trim();
@@ -131,6 +133,9 @@ public class LogExercises extends JPanel {
         showSuccess(printExercise(newExercise));
         clearFields();
     }
+
+    // MODIFIES: this
+    // EFFECTS: clears text fields
     private void clearFields() {
         dateField.setText("");
         exerciseField.setText("");
@@ -139,6 +144,8 @@ public class LogExercises extends JPanel {
         dateField.requestFocus();
     }
 
+    // MODIFIES: this
+    // EFFECTS: shows a success panel
     private void showSuccess(String message) {
         JOptionPane.showMessageDialog(this, message, "Success", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -149,6 +156,8 @@ public class LogExercises extends JPanel {
                 + " at " + lift.getWeight() + "lbs for " + lift.getReps() + " reps");
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates the border for each text field
     private javax.swing.border.Border createFieldBorder() {
         return BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(Color.LIGHT_GRAY),

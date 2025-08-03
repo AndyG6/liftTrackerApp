@@ -25,6 +25,8 @@ public class HistoryView extends JPanel {
         setupLayout();
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates a scrollpane
     private JScrollPane createScrollPane() {
         // JEditorPane textPane = new JEditorPane();
         // scrollPane = new JScrollPane(textPane);
@@ -37,6 +39,8 @@ public class HistoryView extends JPanel {
         return scrollPane;
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates an editor pane
     private JEditorPane createEditorPane() {
         JEditorPane editorPane = new JEditorPane();
         editorPane.setEditable(false);
@@ -44,6 +48,7 @@ public class HistoryView extends JPanel {
         return editorPane;
     }
 
+    // EFFECTS: returns a string of all workouts
     public String workoutHistory() {
         return printQuery(workouts.workoutHistory());
     }
@@ -58,6 +63,8 @@ public class HistoryView extends JPanel {
         return exerciseList;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets up the layout of the history view panel according to BorderLayout
     private void setupLayout() {
         titleLabel = new JLabel("Workout History", JLabel.LEFT);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
@@ -72,6 +79,8 @@ public class HistoryView extends JPanel {
         add(graphPanel, BorderLayout.SOUTH);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates a graph
     private JPanel createGraph() {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 

@@ -63,6 +63,8 @@ public class LiftApp extends JFrame {
         jsonReader = new JsonReader(JSON_STORE);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates the sidebar
     private JPanel createSideBar() {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new GridLayout(6, 1));
@@ -92,14 +94,14 @@ public class LiftApp extends JFrame {
     // MODIFIES: this
     // EFFECTS: creates all panels
     protected void createAllPanels() {
-        // Each panel is its own class that extends JPanel (LogExercise panel created at start)
-        dateViewPanel = new DateView(workouts); // New class
-        exerciseViewPanel = new ExerciseView(workouts); // New class
-        logExercisePanel = new LogExercises(workouts, this); // New class
-        historyViewPanel = new HistoryView(workouts); // New class
+        // Each panel is its own class that extends JPanel (LogExercise panel alr created at start)
+        dateViewPanel = new DateView(workouts); 
+        exerciseViewPanel = new ExerciseView(workouts); 
+        logExercisePanel = new LogExercises(workouts, this);
+        historyViewPanel = new HistoryView(workouts); 
     }
 
-    // MODIFIES: mainPanel
+    // MODIFIES: this
     // EFFECTS: Swaps the mainpanel with the parameter panel
     private JPanel switchPanel(JPanel panel) {
         mainPanel.removeAll();
@@ -127,10 +129,13 @@ public class LiftApp extends JFrame {
         return button;
     }
 
+    // MODIFIES: this
+    // EFFECTS: shows a success panel
     private void showSuccess(String message) {
         JOptionPane.showMessageDialog(this, message, "Success", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    // MODIFIES: this
     // EFFECTS: save workout to file
     private void saveWorkouts() {
         try {

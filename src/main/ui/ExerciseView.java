@@ -27,6 +27,8 @@ public class ExerciseView extends JPanel {
         setupLayout();
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates a scrollpane
     private JScrollPane createScrollPane() {
         JEditorPane editorPane = createEditorPane();
         scrollPane = new JScrollPane(editorPane);
@@ -35,12 +37,15 @@ public class ExerciseView extends JPanel {
         return scrollPane;
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates an editor pane
     private JEditorPane createEditorPane() {
         editorPane = new JEditorPane();
         editorPane.setEditable(false);
         return editorPane;
     }
 
+    // EFFECTS: prints workout history according to exercise
     public String workoutHistory(String exWanted) {
         return printQuery(workouts.getExercises(exWanted));
     }
@@ -55,8 +60,10 @@ public class ExerciseView extends JPanel {
         return exerciseList;
     }
 
+    // MODIFIES: this
+    // EFFECTS: Sets up exerciseView panel according to BorderLayout
     private void setupLayout() {
-        // Combinging title label and jtextfield into one NORTHPanel
+        // Combinging title label and jtextfield into one (NORTH)Panel
         JLabel titleLabel = new JLabel("View exercises", JLabel.LEFT);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 0));
@@ -85,6 +92,8 @@ public class ExerciseView extends JPanel {
         add(graphPanel, BorderLayout.SOUTH);
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates a graph
     private JPanel createGraph() {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
@@ -104,6 +113,8 @@ public class ExerciseView extends JPanel {
         return chartPanel;
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes the old graph panel, updates the new graph
     private void updateGraphPanel() {
         remove(graphPanel);
 

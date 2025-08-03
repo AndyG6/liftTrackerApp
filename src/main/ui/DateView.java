@@ -21,6 +21,8 @@ public class DateView extends JPanel {
         setupLayout();
     }
 
+    // MODIFIES: this
+    // EFFECTS: Creates a scrollpane
     private JScrollPane createScrollPane() {
         JEditorPane editorPane = createEditorPane();
         scrollPane = new JScrollPane(editorPane);
@@ -29,12 +31,15 @@ public class DateView extends JPanel {
         return scrollPane;
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates an editor pane
     private JEditorPane createEditorPane() {
         editorPane = new JEditorPane();
         editorPane.setEditable(false);
         return editorPane;
     }
 
+    // EFFECTS: returns the workout history by date
     public String workoutHistory(String dateWanted) {
         return printQuery(workouts.getWorkouts(dateWanted));
     }
@@ -49,6 +54,8 @@ public class DateView extends JPanel {
         return exerciseList;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets up the layout according to BorderLayout
     private void setupLayout() {
         titleLabel = new JLabel("View by Date", JLabel.LEFT);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
